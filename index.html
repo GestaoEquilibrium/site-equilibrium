@@ -12,10 +12,11 @@
 <meta property="og:image" content="https://equilibriummedcenter.site/assets/logo.png">
 <meta property="og:url" content="https://equilibriummedcenter.site/">
 <meta property="og:locale" content="pt_BR">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(d){d.classList.add("js");var t;try{t=localStorage.getItem("tema")}catch(e){}
+d.dataset.tema=t||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -69,10 +70,12 @@
 <!-- ================= TOPO ================= -->
 <header class="topo wrap">
   <nav class="barra" aria-label="Principal">
-    <a href="#inicio" class="chip" aria-label="Equilibrium Medcenter, início">
-      <span class="toggle" aria-hidden="true"></span>
-      <img src="assets/logo.png" alt="Equilibrium Med Center">
-    </a>
+    <div class="chip">
+      <button class="toggle" type="button" aria-label="Modo escuro" aria-pressed="false" title="Trocar entre modo claro e escuro"></button>
+      <a href="#inicio" aria-label="Equilibrium Medcenter, início">
+        <img class="logo-claro" src="assets/logo.png" alt="Equilibrium Med Center"><img class="logo-escuro" src="assets/logo-branco.png" alt="Equilibrium Med Center">
+      </a>
+    </div>
     <ul class="menu" id="menu">
       <li><a href="sobre.html">Nossa história</a></li>
       <li><a href="#especialidades">Especialidades</a></li>
@@ -437,7 +440,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo.png" alt="Equilibrium Med Center">
+    <img class="logo-claro" src="assets/logo.png" alt="Equilibrium Med Center"><img class="logo-escuro" src="assets/logo-branco.png" alt="Equilibrium Med Center">
     <p><span class="slogan">Movimento que acolhe.</span> Equilibrium Medcenter Ltda · Grupo Equilibrium: Med Center, Terapias Infantil e Talentos.<br>Responsável técnico: Wessilon Marques de Sousa · CRP-04/53832</p>
   </div>
 </footer>
