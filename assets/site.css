@@ -77,12 +77,13 @@ h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:16px}
 
 /* ---------- topo ---------- */
 .topo{position:sticky;top:14px;z-index:50;margin-top:14px}
+.topo.wrap{width:min(1300px,100% - 40px)}
 .topo .barra{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 14px;border-radius:40px}
 .topo .barra::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--vidro);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:var(--borda);box-shadow:var(--sombra)}
 .chip{display:flex;align-items:center;gap:10px;flex:none}
 .chip img{height:52px;width:auto}
 .menu{display:flex;gap:2px;list-style:none}
-.menu a{display:block;padding:9px 9px;border-radius:30px;font-size:14.5px;white-space:nowrap;font-weight:500;color:var(--titulo);transition:background .2s}
+.menu a{display:block;padding:9px 8px;border-radius:30px;font-size:14px;white-space:nowrap;font-weight:500;color:var(--titulo);transition:background .2s}
 .menu a:hover{background:var(--claro)}
 .topo .btn{padding:11px 20px;font-size:15px}
 .abre-menu{display:none;width:46px;height:46px;border-radius:50%;border:var(--borda);background:var(--vidro);cursor:pointer;place-items:center}
@@ -254,7 +255,7 @@ footer p{max-width:560px;line-height:1.55}
 }
 
 /* ---------- responsivo ---------- */
-@media (max-width:1240px){
+@media (max-width:1340px){
   .menu{display:none}
   .abre-menu{display:grid}
   .topo .btn span{display:none}
@@ -392,3 +393,19 @@ html[data-tema="escuro"] .chip .toggle::after{transform:translateX(22px);backgro
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237FD3DC'><path d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/></svg>") center/14px no-repeat}
 .chip .toggle:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}
 .chip > a{display:block}
+
+/* bloco do Desafio Ventinho na página inicial */
+.sec-ventinho{padding-top:24px;padding-bottom:24px}
+.ventinho-bloco{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;padding:36px 48px;overflow:hidden}
+.ventinho-bloco h2{font-size:clamp(30px,3.4vw,42px);margin:16px 0 10px}
+.ventinho-bloco p{margin-bottom:22px;max-width:560px}
+.ventinho-arte{position:relative;height:220px}
+.ventinho-arte .folha{position:absolute;right:6%;top:0;height:100%;width:auto;border-radius:5px;background:#fff;transform:rotate(4deg);
+  box-shadow:0 18px 36px rgba(18,58,110,.22)}
+.ventinho-arte .mascote{position:absolute;left:0;bottom:-6px;width:52%;transform:rotate(-8deg);filter:drop-shadow(0 12px 16px rgba(18,58,110,.25));
+  animation:flutua 7s ease-in-out infinite}
+@media (max-width:720px){
+  .ventinho-bloco{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:22px}
+  .ventinho-arte{height:180px;max-width:260px;margin:0 auto;width:100%}
+  .ventinho-bloco .btn{width:100%;justify-content:center}
+}
